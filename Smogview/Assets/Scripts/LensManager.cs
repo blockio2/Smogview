@@ -77,6 +77,10 @@ public class LensManager : MonoBehaviour
         _cameraZoom = _defaultCameraZoom;
         _mainCamera.orthographicSize = _defaultCameraZoom;
         _indicatorUI = FindAnyObjectByType<LensIndicatorUI>();
+
+        PhysicalUnlocked = true;
+        MentalUnlocked = true;
+        SocialUnlocked = true;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
