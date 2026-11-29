@@ -39,9 +39,9 @@ public class LensManager : MonoBehaviour
     public event System.Action<lens> LensChanged;
 
     // New variables for managing current lens
-    private bool _physicalUnlocked = false;
-    private bool _socialUnlocked = false;
-    private bool _mentalUnlocked = false;
+    private bool _physicalUnlocked = true;
+    private bool _socialUnlocked = true;
+    private bool _mentalUnlocked = true;
     public bool PhysicalUnlocked { 
         get { return _physicalUnlocked; }
         set { _physicalUnlocked = value;
