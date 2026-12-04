@@ -1,9 +1,7 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
-using TMPro;
-using Smogview.Wires;
+using System.Collections;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -18,9 +16,9 @@ public class PlayerMovement : MonoBehaviour
     public bool uiOpen = false;
     public float MoveSpeed { get; set; }
     public bool CanMove { get; set; } = true;
-    // Wire-system integration: pause walking only while choosing a wire/socket in the overlay.
-    // Keep CanMove for the existing held-object mechanic; carrying a wire itself must allow walking.
-    public bool ControlsBlocked { get; set; }
+  
+    
+    //public bool ControlsBlocked { get; set; }
     private Vector2 _input;
     private bool _moving = false;
 
@@ -66,20 +64,22 @@ public class PlayerMovement : MonoBehaviour
     /// </summary>
     void FixedUpdate()
     {
+
         // Both the existing movement permission and the temporary overlay lock must allow walking.
-        if(_moving && CanMove && !ControlsBlocked)
+        if(_moving && CanMove)
         {
             float _tempMoveSpeed = _moveSpeed;
             foreach (float speed in _speedModifiers)
                 _tempMoveSpeed *= speed;
 
             _rb.MovePosition(_rb.position + _input * _tempMoveSpeed * Time.fixedDeltaTime);
-        }
-        else
-        {
-            _moving = false;
-        }
 
+            
+            if (MoveDirection == Global.Direction.None)
+            {
+                StartCoroutine("StopWalking");
+            }
+        }
 
         //Rotate player based on move direction
         switch (MoveDirection)
@@ -100,15 +100,31 @@ public class PlayerMovement : MonoBehaviour
 
     }
 
+    //Delay used to prevent the player from stopping movement when switching direction
+    private IEnumerator StopWalking()
+    {
+        yield return new WaitForSeconds(0.1f);
+        if(MoveDirection == Global.Direction.None)
+        {
+            _moving = false;
+        }
+    }
+
     /// <summary>
     /// Recieves the movement vector from the input map
     /// </summary>
     public void Move(InputAction.CallbackContext context)
     {
         _input = context.action.ReadValue<Vector2>();
-        _moving = true;
+
+        if (context.performed)
+        {
+            StopCoroutine("StopWalking");
+            _moving = true;
+        }
     }
 
+    public bool IsMoving() { return _moving; }
 
     public void AddSpeedMultiplier(float modifier)
     {

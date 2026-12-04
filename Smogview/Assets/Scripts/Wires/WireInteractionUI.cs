@@ -84,7 +84,7 @@ namespace Smogview.Wires
             IsOpen = open;
             if (panel != null) panel.SetActive(open);
             if (player != null) player.InteractionBlocked = open;
-            if (movement != null) movement.ControlsBlocked = open;
+            //if (movement != null) movement.ControlsBlocked = open;
         }
 
         protected virtual void OnDisable()

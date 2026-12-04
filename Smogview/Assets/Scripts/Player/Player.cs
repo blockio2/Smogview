@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting.ReorderableList;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -25,6 +26,9 @@ public class Player : MonoBehaviour
             }
         } 
     }
+
+    public bool Moving { get { return _playerMovement.IsMoving(); } }
+    private int _animMovingID;
     
     /// <summary>
     /// Whether or not the player is holding an object currently
@@ -43,17 +47,21 @@ public class Player : MonoBehaviour
     // Blocking target lookup also hides the existing E prompt, while lens keys remain available.
     public bool InteractionBlocked { get; set; }
     public bool CanInteract => FindInteractionTarget() != null;
+    private Animator _animator;
 
     public void Awake()
     {
-
         _interactionCollider = transform.Find("InteractionHitbox").GetComponent<CircleCollider2D>();
         _playerMovement = GetComponent<PlayerMovement>();
         _contactFilter.useTriggers = true;
+        _animator = GetComponent<Animator>();
+        _animMovingID = Animator.StringToHash("Moving");
     }
 
     public void Update()
     {
+        _animator.SetBool(_animMovingID, Moving);
+
         //Stops player movement if holding an item
         if (TargetHeld)
             _playerMovement.CanMove = false;
