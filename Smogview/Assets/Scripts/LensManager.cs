@@ -11,6 +11,7 @@ public class LensManager : MonoBehaviour
     private GameObject[] physicalObjects;
     private GameObject[] socialObjects;
     private GameObject[] mentalObjects;
+    private GameObject[] miscObjects;
 
 
     private Camera _mainCamera;
@@ -28,15 +29,15 @@ public class LensManager : MonoBehaviour
     private LensIndicatorUI _indicatorUI;
 
 
-    lens currentlens;
-    public lens CurrentLens => currentlens;
+    private Lens _currentLens;
+    public Lens CurrentLens { get { return _currentLens; } }
     
     
     // old code that is being referenced by other scripts and can be deleted with the legacy wire scripts.
     // Puzzle controllers can gate a lens without replacing the team's smog or camera behavior.
     // A null predicate preserves normal lens availability in all other scenes.
-    public System.Func<lens, bool> CanSelectLens { get; set; }
-    public event System.Action<lens> LensChanged;
+    public System.Func<Lens, bool> CanSelectLens { get; set; }
+    public event System.Action<Lens> LensChanged;
 
     // New variables for managing current lens
     private bool _physicalUnlocked = true;
@@ -45,30 +46,31 @@ public class LensManager : MonoBehaviour
     public bool PhysicalUnlocked { 
         get { return _physicalUnlocked; }
         set { _physicalUnlocked = value;
-            _indicatorUI.ActivateIcon(lens.Lphysical, value);
+            _indicatorUI.ActivateIcon(Lens.Lphysical, value);
         }
     } 
     public bool SocialUnlocked
     {
         get { return _socialUnlocked; }
         set { _socialUnlocked = value;
-            _indicatorUI.ActivateIcon(lens.Lsocial, value);
+            _indicatorUI.ActivateIcon(Lens.Lsocial, value);
         }
     }
     public bool MentalUnlocked
     {
         get { return _mentalUnlocked; }
         set { _mentalUnlocked = value;
-            _indicatorUI.ActivateIcon(lens.Lmental, value);
+            _indicatorUI.ActivateIcon(Lens.Lmental, value);
         }
     }
     
 
-    public enum lens {
+    public enum Lens {
         Ldefault,
         Lphysical,
         Lsocial,
-        Lmental
+        Lmental,
+        Lmisc
     }
 
     void Awake()
@@ -86,18 +88,20 @@ public class LensManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        currentlens = lens.Ldefault;
+        _currentLens = Lens.Ldefault;
 
         //lists of all every object with each lens tag
         defaultObjects = GameObject.FindGameObjectsWithTag("Ldefault");
         physicalObjects = GameObject.FindGameObjectsWithTag("Lphysical");
         socialObjects = GameObject.FindGameObjectsWithTag("Lsocial");
         mentalObjects = GameObject.FindGameObjectsWithTag("Lmental");
+        miscObjects = GameObject.FindGameObjectsWithTag("Lmisc");
         //adds them to a collective list
         allLensObjects.AddRange(defaultObjects);
         allLensObjects.AddRange(physicalObjects);
         allLensObjects.AddRange(socialObjects);
         allLensObjects.AddRange(mentalObjects);
+        allLensObjects.AddRange(miscObjects);
 
         ActivateLens();
     }
@@ -114,12 +118,24 @@ public class LensManager : MonoBehaviour
 
             HideWithSmog smogEffect = g.GetComponent<HideWithSmog>();
 
-            if(g.CompareTag(currentlens.ToString()))
+            if(g.CompareTag(_currentLens.ToString()))
             {
                 g.SetActive(true);
 
                 if (smogEffect)
                     smogEffect.RemoveSmog();
+            }
+            else if (g.CompareTag("Lmisc") && g.GetComponent<DisableOnLens>())
+            {
+                DisableOnLens disableG = g.GetComponent<DisableOnLens>();
+                if (disableG.Lens == _currentLens)
+                {
+                    disableG.Disable();
+                }
+                else
+                {
+                    disableG.Enable();
+                }
             }
             else
             {
@@ -130,7 +146,7 @@ public class LensManager : MonoBehaviour
             }
             
         }
-        LensChanged?.Invoke(currentlens);
+        LensChanged?.Invoke(_currentLens);
     }
 
     void Update()
@@ -159,9 +175,9 @@ public class LensManager : MonoBehaviour
     /// changes the players current lens
     /// </summary>
     /// <param name="Newlens">lens enum in lensSwitching</param>
-    public void SetLens(lens Newlens)
+    public void SetLens(Lens Newlens)
     {
-        currentlens = Newlens;
+        _currentLens = Newlens;
         ActivateLens();
 
         //Lens changed - camera should zoom to match the lens zoom level
@@ -169,7 +185,7 @@ public class LensManager : MonoBehaviour
         _zooming = true;
         _cameraZoom = _mainCamera.orthographicSize;
 
-        if (currentlens == lens.Ldefault)
+        if (_currentLens == Lens.Ldefault)
         {
             _targetZoom = _defaultCameraZoom;
         }
@@ -193,26 +209,26 @@ public class LensManager : MonoBehaviour
         switch (context.control.name)
         {
             case "1":
-                SetLens(lens.Ldefault);
+                SetLens(Lens.Ldefault);
                 break;
 
             case "2":
                 if (PhysicalUnlocked)
-                    SetLens(lens.Lphysical);
+                    SetLens(Lens.Lphysical);
                 break;
 
             case "3":
                 if(SocialUnlocked)
-                    SetLens(lens.Lsocial);
+                    SetLens(Lens.Lsocial);
                 break;
 
             case "4":
                 if(MentalUnlocked)
-                    SetLens(lens.Lmental);
+                    SetLens(Lens.Lmental);
                 break;
 
             default:
-                currentlens = lens.Ldefault;
+                _currentLens = Lens.Ldefault;
                 Debug.Log("broken");
                 break;
         }

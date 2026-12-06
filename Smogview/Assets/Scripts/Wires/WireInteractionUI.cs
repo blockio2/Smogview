@@ -106,7 +106,7 @@ namespace Smogview.Wires
             }
             if (message != null && Time.unscaledTime > messageUntil) message.text = "";
             var wire = carrier != null ? carrier.CarriedWire : null;
-            bool mental = lenses != null && lenses.CurrentLens == LensManager.lens.Lmental;
+            bool mental = lenses != null && lenses.CurrentLens == LensManager.Lens.Lmental;
             if (status != null) status.text = wire == null ? "" : "Carrying " + (mental ? wire.color + " wire" : "wire") + "   |   R: return in Physical";
             if (!IsOpen) return;
             if (!CanUseMenu || !station.isActiveAndEnabled || !CanStayOpen || Input.GetButtonDown("WireClose") ||
@@ -118,8 +118,8 @@ namespace Smogview.Wires
         protected virtual void Refresh()
         {
             bool physical = carrier.CanHandle;
-            bool mental = lenses.CurrentLens == LensManager.lens.Lmental;
-            bool normal = lenses.CurrentLens == LensManager.lens.Ldefault;
+            bool mental = lenses.CurrentLens == LensManager.Lens.Lmental;
+            bool normal = lenses.CurrentLens == LensManager.Lens.Ldefault;
             bool carrying = carrier.CarriedWire != null;
             var box = station.box;
             if (title != null) title.text = box.displayName;

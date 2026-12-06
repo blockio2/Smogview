@@ -1,9 +1,5 @@
 using UnityEngine;
 
-
-
-
-
 public enum ActiveLight
 {
     left,
@@ -59,7 +55,7 @@ public class LightBoxManager : MonoBehaviour
 
     private void Solved()
     {
-        //unlinks from events(best pratice) 
+        //unlinks from events (best practice) 
         foreach (LightPuzzleEntry l in _puzzleLightsBoxes) l.lightBox.OnChanged -= CheckLights;
 
         Debug.Log("solved yayyy");

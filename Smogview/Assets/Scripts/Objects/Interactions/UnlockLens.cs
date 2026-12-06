@@ -6,7 +6,7 @@ public class UnlockLens : Interaction
 {
     private LensIndicatorUI _indicatorUI;
 
-    [SerializeField] private LensManager.lens lens;
+    [SerializeField] private LensManager.Lens lens;
     [SerializeField] private bool unlock = true;
     
     public void Awake()

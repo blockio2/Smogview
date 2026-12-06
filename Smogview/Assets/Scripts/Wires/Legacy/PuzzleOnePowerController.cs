@@ -27,7 +27,7 @@ namespace Smogview.Wires.Legacy
         public WireColor DisabledColor { get; private set; } = WireColor.Yellow;
         public bool ComputerPowered => MentalUnlocked && computerSocket != null && computerSocket.Powered;
         public event Action Changed;
-        private Func<LensManager.lens, bool> previousLensGate;
+        private Func<LensManager.Lens, bool> previousLensGate;
 
         private void OnEnable()
         {
@@ -44,9 +44,9 @@ namespace Smogview.Wires.Legacy
             if (lenses.CanSelectLens == CanSelectLens) lenses.CanSelectLens = previousLensGate;
         }
         private void Start() { ApplyOutputs(); }
-        private bool CanSelectLens(LensManager.lens lens)
+        private bool CanSelectLens(LensManager.Lens lens)
         {
-            if (lens == LensManager.lens.Lmental && !MentalUnlocked)
+            if (lens == LensManager.Lens.Lmental && !MentalUnlocked)
             {
                 ui?.Notify("Inspect the wire tangle after powering the third box to unlock Mental.");
                 return false;
@@ -164,7 +164,7 @@ namespace Smogview.Wires.Legacy
             if (menu.outputHeading != null) menu.outputHeading.SetActive(true);
             foreach (var button in menu.inputButtons) if (button != null) button.gameObject.SetActive(false);
 
-            bool mental = MentalUnlocked && lenses != null && lenses.CurrentLens == LensManager.lens.Lmental;
+            bool mental = MentalUnlocked && lenses != null && lenses.CurrentLens == LensManager.Lens.Lmental;
             for (int i = 0; i < menu.outputButtons.Length; i++)
             {
                 if (menu.outputButtons[i] == null) continue;

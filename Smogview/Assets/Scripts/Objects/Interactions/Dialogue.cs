@@ -16,6 +16,8 @@ public class Dialogue : Interactable
     private bool _allDialogueSeen = false;
     private float _dialogueDisplayTime = 3f;
 
+    private bool _active = false;
+
     public override void Awake()
     {
         if (_interactable)
@@ -35,7 +37,7 @@ public class Dialogue : Interactable
     }
     public void OnDisable()
     {
-        //EndDialogue();
+        _active = true;
     }
 
     /// <summary>
@@ -51,7 +53,7 @@ public class Dialogue : Interactable
     /// Starts a coroutine to clear the dialogue
     /// </summary>
     public void ShowDialogue()
-    {
+    {   
         _npcTextArea.SetActive(true);
         _npcTextArea.transform.position = new Vector2(transform.position.x + 2.6f, transform.position.y - 0.2f);
 

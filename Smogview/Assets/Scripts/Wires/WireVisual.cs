@@ -30,7 +30,7 @@ namespace Smogview.Wires
             line.SetPosition(1, (start + end) * .5f + Vector3.down * .22f);
             line.SetPosition(2, end);
             // Show the wire color in Mental even when the wire has no power
-            bool reveal = lenses.CurrentLens == LensManager.lens.Lmental;
+            bool reveal = lenses.CurrentLens == LensManager.Lens.Lmental;
             Color tint = reveal ? Wire.Tint(wire.color) : new Color(.66f, .71f, .73f);
             line.startColor = line.endColor = tint;
         }

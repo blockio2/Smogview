@@ -8,6 +8,7 @@ TagManager:
   - Lphysical
   - Lsocial
   - Lmental
+  - Lmisc
   layers:
   - Default
   - TransparentFX

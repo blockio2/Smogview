@@ -29,8 +29,6 @@ public class lightBox : Interactable
     }
 
 
-
-
     public override void OnInteract()
     {
         currentLight++;

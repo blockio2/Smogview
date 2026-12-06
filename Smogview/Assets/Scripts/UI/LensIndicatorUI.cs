@@ -48,7 +48,7 @@ namespace Smogview.UI
 
         //ai snippet
         // Only changes the display; lens switching and world visibility stay in LensSwitching.
-        private void Refresh(LensManager.lens activeLens)
+        private void Refresh(LensManager.Lens activeLens)
         {
             SelectedIndex = (int)activeLens;
             for (int i = 0; i < labels.Length; i++)
@@ -71,17 +71,17 @@ namespace Smogview.UI
             }
         }
 
-        public void ActivateIcon(LensManager.lens lens, bool state)
+        public void ActivateIcon(LensManager.Lens lens, bool state)
         {
             switch (lens)
             {
-                case LensManager.lens.Lphysical:
+                case LensManager.Lens.Lphysical:
                     iconRows[1].SetActive(state);
                     break;
-                case LensManager.lens.Lsocial:
+                case LensManager.Lens.Lsocial:
                     iconRows[2].SetActive(state);
                     break;
-                case LensManager.lens.Lmental:
+                case LensManager.Lens.Lmental:
                     iconRows[3].SetActive(state);
                     break;
             }
