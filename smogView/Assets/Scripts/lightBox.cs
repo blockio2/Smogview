@@ -17,19 +17,17 @@ public class lightBox : Interactable
     [SerializeField] private AudioClip switchSound;
     [SerializeField, Range(0f, 1f)] private float soundVolume = 0.35f;
 
+    // teleport
+    private Collision2D intertactor; 
+
     //
-    public event Action OnChanged;
+    public event Action<GameObject> OnChanged;
 
     void Awake()
     {
-        _leftLight.SetActive(false);
+        _leftLight.SetActive(true);
         _middleLight.SetActive(false);
         _rightLight.SetActive(false);
-    }
-
-    void Start()
-    {
-        ChangeLight(currentLight);
     }
 
 
@@ -38,22 +36,47 @@ public class lightBox : Interactable
         if (soundSource && switchSound)
             soundSource.PlayOneShot(switchSound, soundVolume);
 
-        currentLight++;
-        if (currentLight > ActiveLight.right) currentLight = 0;
+        
+        //most likely unneed
+        //currentLight++;
+        //if (currentLight > ActiveLight.right) currentLight = 0;
 
-        ChangeLight(currentLight);
+        MovePlayer(currentLight);
+        
+    }
+
+    /// <summary>
+    /// turns on given light
+    /// </summary>
+    /// <param name="Light">light to turn on</param>
+    public void SetLights(ActiveLight light)
+    {
+        _leftLight.SetActive(light == ActiveLight.left);
+        _middleLight.SetActive(light == ActiveLight.middle);
+        _rightLight.SetActive(light == ActiveLight.right);
+        OnChanged?.Invoke(gameObject);
+    }
+
+    private void MovePlayer(ActiveLight activeLight)
+    {
+        
+        //teleport player
+
+        //not working
+        //Collider2D hitBox = transform.Find("InteractionHitbox").GetComponent<Collider2D>();
+        //if (intertactor != null) {
+        //    intertactor.transform.position = GameObject.Find("MazeStart").transform.position;
+        //}
+
+
+        //sets last box interacted in the puzzle manager 
+        OnChanged?.Invoke(gameObject);
     }
 
 
-    private void ChangeLight(ActiveLight activeLight)
+    private void OnCollisionStay2D(Collision2D collision)
     {
-        //what happens to the light
-        _leftLight.SetActive(activeLight == ActiveLight.left);
-        _middleLight.SetActive(activeLight == ActiveLight.middle);
-        _rightLight.SetActive(activeLight == ActiveLight.right);
-
-        //calls check for win Con
-        OnChanged?.Invoke();
+        intertactor = collision;
     }
 
 }

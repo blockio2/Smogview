@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 public enum ActiveLight
 {
@@ -20,6 +21,11 @@ public class LightBoxManager : MonoBehaviour
     [SerializeField] private LightPuzzleEntry[] _puzzleLightsBoxes;
     [SerializeField] private AudioSource soundSource;
     [SerializeField] private AudioClip solvedSound;
+
+    private GameObject lastBoxThatChecked;
+    public GameObject LastBoxThatChecked { get => lastBoxThatChecked; }
+
+    //sound
     [SerializeField, Range(0f, 1f)] private float soundVolume = 0.45f;
     private bool playedSolvedSound;
 
@@ -32,23 +38,14 @@ public class LightBoxManager : MonoBehaviour
             l.lightBox.OnChanged += CheckLights;
         }
 
+
+        //temp for testing
+        //lastBoxThatChecked = _puzzleLightsBoxes[0].lightBox.gameObject;
     }
 
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void CheckLights(GameObject lightBoxInvoking)
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
-    public void CheckLights()
-    {
+        lastBoxThatChecked = lightBoxInvoking;
         foreach (LightPuzzleEntry l in _puzzleLightsBoxes)
         {
             if (l.lightBox.CurrentLight != l.correctLight) return;
@@ -59,7 +56,7 @@ public class LightBoxManager : MonoBehaviour
 
     private void Solved()
     {
-        //unlinks from events (best practice) 
+        //unlinks from events
         foreach (LightPuzzleEntry l in _puzzleLightsBoxes) l.lightBox.OnChanged -= CheckLights;
 
         // Keep the completion cue from repeating if CheckLights is called again
@@ -68,6 +65,10 @@ public class LightBoxManager : MonoBehaviour
             soundSource.PlayOneShot(solvedSound, soundVolume);
             playedSolvedSound = true;
         }
+
+        //open elevator
+        GameObject.Find("closed-elevator").SetActive(false);
+        GameObject.Find("open-elevator").SetActive(true);
 
         Debug.Log("solved yayyy");
     }
