@@ -29,6 +29,10 @@ public class LensManager : MonoBehaviour
     private LensIndicatorUI _indicatorUI;
 
 
+    [SerializeField] private AudioSource lensAudio;
+    [SerializeField] private AudioClip lensSwitchSound;
+    [SerializeField, Range(0f, 1f)] private float lensSoundVolume = 0.35f;
+
     private Lens _currentLens;
     public Lens CurrentLens { get { return _currentLens; } }
     
@@ -177,6 +181,10 @@ public class LensManager : MonoBehaviour
     /// <param name="Newlens">lens enum in lensSwitching</param>
     public void SetLens(Lens Newlens)
     {
+        // Repeated selection stays silent
+        if (_currentLens != Newlens && lensAudio && lensSwitchSound)
+            lensAudio.PlayOneShot(lensSwitchSound, lensSoundVolume);
+
         _currentLens = Newlens;
         ActivateLens();
 

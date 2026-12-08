@@ -18,6 +18,10 @@ public struct LightPuzzleEntry
 public class LightBoxManager : MonoBehaviour
 {
     [SerializeField] private LightPuzzleEntry[] _puzzleLightsBoxes;
+    [SerializeField] private AudioSource soundSource;
+    [SerializeField] private AudioClip solvedSound;
+    [SerializeField, Range(0f, 1f)] private float soundVolume = 0.45f;
+    private bool playedSolvedSound;
 
     void Awake()
     {
@@ -57,6 +61,13 @@ public class LightBoxManager : MonoBehaviour
     {
         //unlinks from events (best practice) 
         foreach (LightPuzzleEntry l in _puzzleLightsBoxes) l.lightBox.OnChanged -= CheckLights;
+
+        // Keep the completion cue from repeating if CheckLights is called again
+        if (!playedSolvedSound && soundSource && solvedSound)
+        {
+            soundSource.PlayOneShot(solvedSound, soundVolume);
+            playedSolvedSound = true;
+        }
 
         Debug.Log("solved yayyy");
     }

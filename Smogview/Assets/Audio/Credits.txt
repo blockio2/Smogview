@@ -1,0 +1,19 @@
+Sound effects by Kenney - CC0
+https://kenney.nl/assets/interface-sounds
+https://kenney.nl/assets/rpg-audio
+LensSwitch.ogg: click_003.ogg
+DoorOpen.ogg: doorOpen_1.ogg
+KeyPickup.ogg: handleCoins.ogg
+BreakerOn.ogg: switch_005.ogg
+PuzzleComplete.ogg: confirmation_001.ogg
+
+Rain by Kresiek The Furry - AMB Rain Loop 1 - CC0
+https://opengameart.org/content/amb-rain-loop-1
+Rain.ogg: amb_rain_loop_1.ogg
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
+
+Music by TAD - Sadness and Solo - CC-BY 3.0
+https://opengameart.org/content/sadness-and-solo
+https://creativecommons.org/licenses/by/3.0/
+Music.mp3: 8_bit_sadness_and_solo_lofi.mp3
+Original audio unchanged, filenames changed

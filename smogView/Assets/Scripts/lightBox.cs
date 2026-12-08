@@ -13,6 +13,10 @@ public class lightBox : Interactable
     [SerializeField] private GameObject _middleLight;
     [SerializeField] private GameObject _rightLight;
 
+    [SerializeField] private AudioSource soundSource;
+    [SerializeField] private AudioClip switchSound;
+    [SerializeField, Range(0f, 1f)] private float soundVolume = 0.35f;
+
     //
     public event Action OnChanged;
 
@@ -31,6 +35,9 @@ public class lightBox : Interactable
 
     public override void OnInteract()
     {
+        if (soundSource && switchSound)
+            soundSource.PlayOneShot(switchSound, soundVolume);
+
         currentLight++;
         if (currentLight > ActiveLight.right) currentLight = 0;
 
