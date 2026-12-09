@@ -66,7 +66,7 @@ public class PlayerMovement : MonoBehaviour
     {
 
         // Both the existing movement permission and the temporary overlay lock must allow walking.
-        if(_moving && CanMove)
+        if(CanMove)
         {
             float _tempMoveSpeed = _moveSpeed;
             foreach (float speed in _speedModifiers)
@@ -77,7 +77,7 @@ public class PlayerMovement : MonoBehaviour
             
             if (MoveDirection == Global.Direction.None)
             {
-                StartCoroutine("StopWalking");
+                _moving = false;
             }
         }
 
@@ -100,16 +100,6 @@ public class PlayerMovement : MonoBehaviour
 
     }
 
-    //Delay used to prevent the player from stopping movement when switching direction
-    private IEnumerator StopWalking()
-    {
-        yield return new WaitForSeconds(0.2f);
-        if(MoveDirection == Global.Direction.None)
-        {
-            _moving = false;
-        }
-    }
-
     /// <summary>
     /// Recieves the movement vector from the input map
     /// </summary>
@@ -120,7 +110,7 @@ public class PlayerMovement : MonoBehaviour
         if (context.performed)
         {
             StopCoroutine("StopWalking");
-            _moving = true;
+            _moving = true; 
         }
     }
 

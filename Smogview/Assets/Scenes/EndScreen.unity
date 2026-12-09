@@ -640,7 +640,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Programming:  \n\tCharlie Davis,  \n\tMarcus Frassetto\n\tRyan Luo\n\nArt: \n\tAllyson Kuo     \n                                                                  Narrative:\n\tNicholas Lusardi\n\tCharlie Davis\n\nUI/UX:\n\tRyan Luo\n"
+  m_text: "Programming:  \n\tCharlie Davis,  \n\tMarcus Frassetto\n\tRyan Luo\n\nArt: \n\tAllyson Kuo     \n\nNarrative:\n\tNicholas Lusardi\n\tCharlie Davis\n\nUI/UX:\n\tRyan Luo\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4ac56effc3c3a4e4c8597ec347307adb, type: 2}
   m_sharedMaterial: {fileID: -4759341511156443174, guid: 4ac56effc3c3a4e4c8597ec347307adb, type: 2}

@@ -22,6 +22,9 @@ public class LightBoxManager : MonoBehaviour
     [SerializeField] private AudioSource soundSource;
     [SerializeField] private AudioClip solvedSound;
 
+    [SerializeField] private GameObject _openElevator;
+    [SerializeField] private GameObject _closedElevator;
+
     private GameObject lastBoxThatChecked;
     public GameObject LastBoxThatChecked { get => lastBoxThatChecked; }
 
@@ -67,8 +70,8 @@ public class LightBoxManager : MonoBehaviour
         }
 
         //open elevator
-        GameObject.Find("closed-elevator").SetActive(false);
-        GameObject.Find("open-elevator").SetActive(true);
+        _closedElevator.SetActive(false);
+        _openElevator.SetActive(true);
     }
 
 

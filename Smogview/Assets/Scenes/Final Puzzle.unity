@@ -165,7 +165,6 @@ GameObject:
   m_Component:
   - component: {fileID: 23850767}
   - component: {fileID: 23850769}
-  - component: {fileID: 23850768}
   m_Layer: 0
   m_Name: Code Search
   m_TagString: Untagged
@@ -189,18 +188,6 @@ Transform:
   - {fileID: 142533223}
   m_Father: {fileID: 1007587805}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &23850768
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 23850766}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8154a6337316bd44294e7e150c3495cb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DisableOnStart
 --- !u!114 &23850769
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -670,7 +657,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8474044101683656554, guid: 0a3b86ff94e80b744b2a1607b59a2dd7, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1829492258}
+      addedObject: {fileID: 1829492260}
     - targetCorrespondingSourceObject: {fileID: 3732007046088981383, guid: 0a3b86ff94e80b744b2a1607b59a2dd7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 737130573}
@@ -706,7 +693,7 @@ Transform:
   m_GameObject: {fileID: 142533222}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -0.084, y: -0.206, z: 0}
   m_LocalScale: {x: 0.82645005, y: 0.82645005, z: 0.82645005}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -747,7 +734,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.41
+  m_Radius: 0.53
 --- !u!1001 &148384653
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14893,7 +14880,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &533751188
 Transform:
   m_ObjectHideFlags: 0
@@ -20622,11 +20609,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6857084750919686346, guid: 05e4282fc7e6eae43bdad10ccd509cad, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 61.86
+      value: 46.9
       objectReference: {fileID: 0}
     - target: {fileID: 6857084750919686346, guid: 05e4282fc7e6eae43bdad10ccd509cad, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -267.78
+      value: -256.4
       objectReference: {fileID: 0}
     - target: {fileID: 6857084750919686346, guid: 05e4282fc7e6eae43bdad10ccd509cad, type: 3}
       propertyPath: m_LocalPosition.z
@@ -105640,7 +105627,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1440896047
 Transform:
   m_ObjectHideFlags: 0
@@ -111796,7 +111783,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8474044101683656554, guid: 0a3b86ff94e80b744b2a1607b59a2dd7, type: 3}
   m_PrefabInstance: {fileID: 131778680}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1829492258
+--- !u!114 &1829492260
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -112501,6 +112488,8 @@ MonoBehaviour:
     correctLight: 2
   soundSource: {fileID: 1545256983}
   solvedSound: {fileID: 8300000, guid: cfb4dea062ef6804ca384fffe475b9e8, type: 3}
+  _openElevator: {fileID: 2064518503}
+  _closedElevator: {fileID: 1440896046}
   soundVolume: 0.45
 --- !u!4 &1933565261
 Transform:
@@ -115557,7 +115546,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2064518504
 Transform:
   m_ObjectHideFlags: 0
@@ -116264,7 +116253,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!61 &3268623717278494329
 BoxCollider2D:
   m_ObjectHideFlags: 0
