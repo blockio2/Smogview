@@ -178,8 +178,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Main Menu
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 4ac56effc3c3a4e4c8597ec347307adb, type: 2}
+  m_sharedMaterial: {fileID: -4759341511156443174, guid: 4ac56effc3c3a4e4c8597ec347307adb, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -642,8 +642,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Programming:  \n\tCharlie Davis,  \n\tMarcus Frassetto\n\tRyan Luo\n\nArt: \n\tAllyson Kuo     \n                                                                  Narrative:\n\tNicholas Lusardi\n\tCharlie Davis\n\nUI/UX:\n\tRyan Luo\n"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 4ac56effc3c3a4e4c8597ec347307adb, type: 2}
+  m_sharedMaterial: {fileID: -4759341511156443174, guid: 4ac56effc3c3a4e4c8597ec347307adb, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -779,8 +779,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Thank you for playing Smogview
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: e73a58f6e2794ae7b1b7e50b7fb811b0, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 4ac56effc3c3a4e4c8597ec347307adb, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 5178bb065b44f8e46b8d661b33171af5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
