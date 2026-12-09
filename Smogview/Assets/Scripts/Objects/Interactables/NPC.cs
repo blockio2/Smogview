@@ -17,4 +17,8 @@ public class NPC : MonoBehaviour
    
     }
 
+    public void OnEnable()
+    {
+    }
+
 }

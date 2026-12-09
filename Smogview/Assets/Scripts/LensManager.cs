@@ -178,6 +178,21 @@ public class LensManager : MonoBehaviour
 
     }
 
+    public string GetLensString()
+    {
+        switch (CurrentLens)
+        {   
+            case Lens.Ldefault:
+                return "Ldefault";
+            case Lens.Lsocial:
+                return "Lsocial";
+            case Lens.Lphysical:
+                return "Lphysical";
+            case Lens.Lmental:
+                return "Lmental";
+        }
+        return "none";
+    }
 
 
     /// <summary>

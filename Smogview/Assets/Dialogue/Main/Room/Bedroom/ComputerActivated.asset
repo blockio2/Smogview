@@ -13,12 +13,7 @@ MonoBehaviour:
   m_Name: ComputerActivated
   m_EditorClassIdentifier: Assembly-CSharp::DialogueAsset
   dialogue:
-  - "\u201CWhy won\u2019t it open?\u201D"
-  - "I go to open the door, but the handle doesn\u2019t work. "
-  - Someone will probably come to help eventually. All I have to do is wait.
-  - '*Knock Knock*'
-  - The sound makes me flinch and take a step back
-  - '<i>Are you home? I need your assistance</i>
-
-'
-  - "<i>It\u2019s the Janitor, I left the key to my closet in your apartment.</i>"
+  - May as well search the elevator code
+  - '"Standard Elevator Access Codes for Sun City"'
+  - Blue, Red, Yellow.
+  - Could it be that easy?

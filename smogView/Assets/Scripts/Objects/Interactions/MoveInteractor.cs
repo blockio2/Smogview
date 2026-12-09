@@ -17,8 +17,6 @@ public class MoveInteractor : Interaction
 
     public override void Behaviour()
     {
-        Collider2D hitBox = transform.Find("InteractionHitbox").GetComponent<Collider2D>();
-
         if (_player == null)
         {
             Debug.Log("broken"); 

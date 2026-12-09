@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Calendar
   m_EditorClassIdentifier: Assembly-CSharp::DialogueAsset
   dialogue:
-  - "I slide open all of the dresser drawers. Aside from being noticeably more empty than normal, I didn\u2019t find anything else different."
+  - It's a calendar from 2 years ago. There's a missed therapy appointment.
