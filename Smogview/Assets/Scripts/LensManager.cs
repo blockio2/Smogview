@@ -153,6 +153,11 @@ public class LensManager : MonoBehaviour
         LensChanged?.Invoke(_currentLens);
     }
 
+    public void UpdateLensObjects()
+    {
+        ActivateLens();
+    }
+
     void Update()
     {
         //If zooming, using linear interpolation to change the camera zoom towards it's target zoom

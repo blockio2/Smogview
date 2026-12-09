@@ -22,7 +22,7 @@ public class ChangeActiveLight : Interaction
             return;
         }
 
-        lightBox.GetComponent<lightBox>().SetLights(light);
+        lightBox.GetComponent<LightBox>().SetLights(light);
     }
 
 }

@@ -103,7 +103,7 @@ public class PlayerMovement : MonoBehaviour
     //Delay used to prevent the player from stopping movement when switching direction
     private IEnumerator StopWalking()
     {
-        yield return new WaitForSeconds(0.1f);
+        yield return new WaitForSeconds(0.2f);
         if(MoveDirection == Global.Direction.None)
         {
             _moving = false;

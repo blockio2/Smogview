@@ -11,7 +11,7 @@ public enum ActiveLight
 [System.Serializable]
 public struct LightPuzzleEntry
 {
-    public lightBox lightBox;
+    public LightBox lightBox;
     public ActiveLight correctLight;
 }
 
@@ -69,8 +69,6 @@ public class LightBoxManager : MonoBehaviour
         //open elevator
         GameObject.Find("closed-elevator").SetActive(false);
         GameObject.Find("open-elevator").SetActive(true);
-
-        Debug.Log("solved yayyy");
     }
 
 

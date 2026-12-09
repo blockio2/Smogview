@@ -8,34 +8,24 @@ public class MoveInteractor : Interaction
     //where the interacter will be teleported to
     [SerializeField] GameObject Location;
 
-    private Collision2D interaction;
+    private Player _player;
 
+    private void Awake()
+    {
+        _player = FindAnyObjectByType<Player>();
+    }
 
     public override void Behaviour()
     {
         Collider2D hitBox = transform.Find("InteractionHitbox").GetComponent<Collider2D>();
 
-
-        if (interaction == null)
+        if (_player == null)
         {
             Debug.Log("broken"); 
             return;
         }
 
-            interaction.transform.position = Location.transform.position;
-
-        
+        _player.transform.position = new Vector3(Location.transform.position.x, Location.transform.position.y, _player.transform.position.z);
 
     }
-
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        interaction = collision;
-    }
-
-    private void OnCollisionStay2D(Collision2D collision)
-    {
-        interaction = collision;
-    }
-
 }
